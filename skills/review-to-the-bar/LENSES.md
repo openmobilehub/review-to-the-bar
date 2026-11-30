@@ -74,6 +74,9 @@ too.
 - A breach of a documented rule: quote the rule and check it applies to this
   file. A rule that is written but widely ignored on the base branch is a nit or
   a question; say how widely.
+- The design answers in the context file: check each against the code. A wrong
+  answer, or one that shows the wrong shape, is a finding, and does not count
+  towards the three below.
 - A design problem the diff introduces that the rules do not name (duplicated
   logic, a type that can hold an invalid state, a hook added for a need the spec
   does not have): a judgement call, labelled as one, and at most three.
@@ -98,6 +101,10 @@ side? With no spec, measure against the PR description and the issue.
 - Where the change edits its own spec, measure against the base version.
 - Where the spec and its reference implementation disagree, say which the diff
   follows and what the other side would do with its output.
+- For anything one side creates and the other verifies: trace it from creation
+  to the verifier's decision. For each value bound by a hash or a signature,
+  name the test that fails when that value is wrong. A verifier that only
+  parses it, or a test whose malformed input passes, is a finding.
 - For anything a person approves: what must be shown before approval, against
   what the diff actually shows (`BAR.md` §2).
 - A test fixture that claims to be the protocol's own example: check it against
@@ -162,7 +169,12 @@ For each one that survives:
   not signed" or "this is not enforced", cite the code that builds the signed
   bytes.
 - Is it fair? The repository's existing convention, something a maintainer asked
-  for, or out of scope for this PR is not the author's defect.
+  for, or out of scope for this PR is not the author's defect. A design problem
+  that a reviewer or maintainer asked for is kept, as a decision for the person
+  to reopen.
+- Does it rely on another open PR to fix or complete something? That PR counts
+  only at a pinned commit where its code was checked for that point. Otherwise
+  the gap stands.
 - Does the proposed label meet the definition in [`WRITING.md`](WRITING.md)?
 
 Judge labels by the review to the author: every layer of the bar counts, in any

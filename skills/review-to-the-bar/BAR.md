@@ -15,6 +15,10 @@ the API.
 - It reads top to bottom as what the developer is trying to do: no setup block
   before the point, no type they must look up to follow it, names that state
   what they do. Someone new to the library follows it without opening the source.
+- Count everything the caller wrote for the feature, not only the lines that
+  touch the new API. Code that builds, parses or checks a format counts as the
+  library's unfinished work. Set code aside only when it is the app's own (its
+  wording, its business rules), and list what you set aside and why.
 - Longer than that, or it needs explaining: the API is not finished. The usual
   fix is to move the work into the library, with an override for an app that
   wants its own.

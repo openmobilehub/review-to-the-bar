@@ -84,12 +84,23 @@ wherever the code lives.
      and write one line per PR saying what it adds. Pin each caller to a
      commit as well; a caller that moves under the review hides what it really
      had to write.
+   - **Decisions to test** — each earlier choice the design rests on: who made
+     it, the link, and what exactly they agreed to. Include the reviewer's own
+     requests and a maintainer's approval. Step 3 tests them; they are never
+     listed as constraints.
 
    Write these, the pin, the diff command, the PR title, description and commit
    message, and every limit the person set, into **one context file**. Every
    subagent reads it.
 
-3. **Measure the sample app.** Read only what a caller sees: public signatures,
+3. **Check the design, then measure the sample app.** When the change adds or
+   reshapes a public API, an extension point, or something a spec defines,
+   answer the five **design questions** in [`DESIGN.md`](DESIGN.md) from the
+   code, before judging any detail. Read the base commit's library and the
+   whole stack for this, then put the answers in the context file. For any
+   other change, write one sentence saying why there is no design to check.
+
+   Then measure. Read only what a caller sees: public signatures,
    docs, the README, an existing sample. For each kind of developer the change
    touches, write the smallest correct code they need today, starting from an
    app on the library's defaults, and count the lines
@@ -107,12 +118,16 @@ wherever the code lives.
    (`BAR.md` §1), measured on the larger of the snippet and the real caller.
    Add the snippets to the context file; the developer-experience lens will
    correct them.
-   *Done when* each developer has a snippet with a line count, or a sentence.
+   *Done when* each design question has an answer citing the line that shows
+   it, or is marked open for the person (or there is a sentence saying why none
+   applies), and each developer has a snippet with a line count, or a sentence.
 
    **Stop only when the shape is wrong:** fixing it would discard most of the
-   diff, or move the work to other files or another PR. Take that to the person
-   with what you measured. A fix that adds to the diff is the first finding;
-   continue.
+   diff, or move the work to other files or another PR. This holds when every
+   part is correct, and when the reviewer or a maintainer asked for that shape.
+   Take it to the person with the design answers and what you measured; in
+   someone else's repository, they settle it with the maintainer. A fix that
+   adds to the diff is the first finding; continue.
 
 4. **The cold read**, when the change has something a developer uses. Follow
    [`HUMAN-BAR.md`](HUMAN-BAR.md): record your own score now, before any lens
@@ -158,7 +173,9 @@ wherever the code lives.
    *Done when* every finding is confirmed, corrected, turned into a question,
    or dropped. Whatever a validator says was missed, check once yourself and
    label it, or send it as a question. An area no lens or validator covered
-   gets one more pass. Then stop.
+   gets one more pass. Then group what survived by cause. When two or more come
+   from one design choice, that choice is the first finding and they are its
+   evidence; apply step 3's stop test to it. Then stop.
 
    Keep a **ledger**: every finding, and every point a validator confirmed or
    said was missed, gets exactly one destination: a comment, the body, Also
