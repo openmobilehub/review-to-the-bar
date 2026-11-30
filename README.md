@@ -10,8 +10,8 @@ down the diff matters as much.
 ## What it does
 
 1. **Triage and pin** the pull request, and whatever calls it, to exact commits.
-2. **Name the sources**: the repository's rules, the spec, the callers, and the earlier decisions
-   to test.
+2. **Name the sources**: the repository's rules (`AGENTS.md` included), the spec, the callers, and
+   the earlier decisions to test.
 3. **Check the design, then measure the sample app**, before any detail. When there is a design to
    check, it answers five questions: what existing type can be reused, which module should own it,
    what the alternative is, whether the whole flow works, and whether the spec is stable enough.

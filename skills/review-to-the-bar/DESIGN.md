@@ -50,6 +50,12 @@ Correct code can still have the wrong design, so these come before the details.
 The author answers them in the packet; the review answers them again from the
 code. Each answer cites the line that shows it.
 
+Read the repository's rules first: `AGENTS.md`, `CLAUDE.md` and the files they
+point to ([`SKILL.md`](SKILL.md), "The bar"). Check each answer, and each
+earlier decision, against them, and quote the rule that applies. Being agreed
+earlier does not excuse a breach: take the rule and the decision to whoever
+decides the shape.
+
 1. **Reuse.** Name the thing the change adds, in the spec's own words if there
    is a spec. Which existing type is it, or is it made of? List which of that
    type's operations (create, parse, verify, filter) already work on it.
