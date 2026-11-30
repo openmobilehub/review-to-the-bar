@@ -57,4 +57,5 @@ disagree, the change says which one it follows and why.
 ## 5. One purpose, and small enough to read
 
 A change does one thing. Past about 400 changed lines of source it is one
-ticket of a written plan, and unrelated changes go in their own change.
+ticket of a written plan, and unrelated changes go in their own change. A
+feature's design is agreed before it is split (`DESIGN.md`).

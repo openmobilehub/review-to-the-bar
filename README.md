@@ -129,7 +129,9 @@ is about ten minutes at the start and twenty at the end.
    [`DESIGN.md`](skills/review-to-the-bar/DESIGN.md).
 
 2. **Build.** The author builds the feature. A change that grows past the size limit is split
-   into tickets first. On a board, the card stays in *In progress*.
+   into tickets first, and a feature is split only after its whole design is agreed. Each ticket
+   delivers a complete piece that can be tested on its own. On a board, the card stays in
+   *In progress*.
 
 3. **Self-review and proof.** The author runs `review-to-the-bar` on their own pull request and
    fixes what it finds. Then they prove each claim the change makes, by building and running it:
@@ -209,7 +211,7 @@ To change what it holds a change to, change those files, not the skill.
 | `skills/review-to-the-bar/LENSES.md` | The briefs for the reviewers and the validator. |
 | `skills/review-to-the-bar/WRITING.md` | Labels, order, length, and where each comment goes. |
 | `skills/review-to-the-bar/SCORECARD.md` | The six rubrics and how the overall score is set. |
-| `skills/review-to-the-bar/DESIGN.md` | The usage agreed before code, the author's design packet, the design questions, and the red flags. |
+| `skills/review-to-the-bar/DESIGN.md` | The usage agreed before code, the author's design packet, the design questions, how to split a feature, and the red flags. |
 | `skills/review-to-the-bar/PROOF.md` | What an author proves, by running their change, before asking for review. |
 | `.claude-plugin/` | The plugin and marketplace manifests. |
 

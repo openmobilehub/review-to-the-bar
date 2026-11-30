@@ -27,7 +27,8 @@ Settle these two before step 1; they change what you produce.
   lower a label in the first because of what the second can cite.
 - **How big.** Count changed lines of source, leaving out tests, docs, lockfiles
   and generated files. For a PR stacked on another open PR, count and review
-  only its own commits; a problem in the lower PR's code that this one first
+  only its own commits, except that step 3's design questions cover the whole
+  stack; a problem in the lower PR's code that this one first
   puts in front of a person or a developer is a finding here, and the rest go
   to the hand-over for the lower PR's review.
   - **Small**, under about 100: you are the one reviewer. Run every brief that
@@ -37,7 +38,11 @@ Settle these two before step 1; they change what you produce.
   - **Medium**, about 100 to 1,000: one subagent per lens; validators as in
     step 6.
   - **Large**, over about 1,000, or several purposes in one change: "split
-    this" is a finding in its own right. Review it by area, one lens pass each.
+    this" is a finding in its own right. Before proposing how to split one
+    feature, finish step 3's design questions and follow
+    [`DESIGN.md`](DESIGN.md), "Agree on the design before splitting". While the
+    shape is wrong or open, ask to settle the design instead. Review it by
+    area, one lens pass each.
 
 ## The bar
 

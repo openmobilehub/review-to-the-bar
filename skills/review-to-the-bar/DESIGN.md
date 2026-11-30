@@ -70,6 +70,20 @@ In someone else's repository, take answers 1 to 3 to the maintainer before
 building. Approval of where the code goes, or how it is split, is not approval
 of its shape.
 
+## Agree on the design before splitting
+
+A split turns the current design into separate PRs, where a wrong shape is
+harder to see and costs more to change. Unrelated changes can be split at any
+time. To split one feature:
+
+1. **Settle the design questions for the whole feature**, with whoever decides
+   the shape. An open question about the shape comes before the split.
+2. **Split along the owners from question 2.** Each PR delivers a complete piece
+   that can be tested on its own. Keep creating, parsing and verifying a format
+   together, or agree on the API for all three before the first PR.
+3. **Check a foundation PR against real code that will use it**, such as a draft
+   of the next PR. Count everything that code has to write (`BAR.md` §1).
+
 ## Red flags
 
 Screen the shape for these. Each is a reason to change it before code exists,
