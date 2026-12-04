@@ -78,7 +78,12 @@ wherever the code lives.
    description, or wherever the person says the author sent it. Record whether
    it is there and whether its commit is the head. Missing or stale goes first
    in the hand-over, as "self-review not run on this commit"; the person
-   decides whether to send it back before you go on.
+   decides whether to send it back before you go on. When the self-review is
+   there, check three things about it and put each failure in the hand-over:
+   - each finding it lists is scored against every layer of the bar, so one it
+     names as breaking a rule is not scored as passing;
+   - its cold read names someone other than the author;
+   - it was sent where [`WRITING.md`](WRITING.md) says.
    *Done when* the full commit SHA, a non-empty diff and the self-review line's
    state are recorded.
 
