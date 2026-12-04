@@ -25,7 +25,9 @@ the API.
 - Things that must be done together are one call, or the library refuses when
   half is missing.
 - A new feature ships with a usage example in its docs and a sample app that
-  shows it working. A feature nobody can try is not finished.
+  shows it working. A feature nobody can try is not finished. When the sample
+  app is split into another PR, the usage example stays in the API's own docs
+  and points to that PR.
 
 ## 2. What is shown is what is signed and enforced
 
