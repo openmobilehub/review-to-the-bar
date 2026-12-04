@@ -10,10 +10,14 @@ down the diff matters as much.
 ## What it does
 
 1. **Triage and pin** the pull request, and whatever calls it, to exact commits.
-2. **Name the sources**: the repository's rules, the spec, and the callers.
-3. **Measure the sample app first.** It writes the smallest correct code each kind of developer
-   needs and counts the lines, beside what the real caller wrote. Over one screen, or needing
-   explanation, is the first finding.
+2. **Name the sources**: the repository's rules (`AGENTS.md` included), the spec, the callers, and
+   the earlier decisions to test.
+3. **Check the design, then measure the sample app**, before any detail. When there is a design to
+   check, it answers five questions: what existing type can be reused, which module should own it,
+   what the alternative is, whether the whole flow works, and whether the spec is stable enough.
+   An earlier decision doesn't settle them, even the reviewer's own. Then it writes the smallest
+   correct code each kind of developer needs and counts the lines, beside everything the real
+   caller wrote. Over one screen, or needing explanation, is the first finding.
 4. **Ask a person for a cold read.** Two or three minutes, three questions, one score from 1 to 5.
    Below 4, it stops there.
 5. **Run the lenses the change calls for**: standards, spec and correctness, developer experience.
@@ -119,12 +123,15 @@ is about ten minutes at the start and twenty at the end.
 1. **Agree the usage before any code.** The author shows the reviewer only the developer's view:
    every line the app writes, including any function it has to supply, where each line goes in a
    real app, and what the person sees. The reviewer says yes or what to change; nothing is built
-   until the yes. The author's fuller design packet (signatures, an alternative, tradeoffs) goes
-   with the PR for the code review. Both, and the red flags, are in
+   until the yes. The author's fuller design packet (signatures, the five design questions,
+   tradeoffs) goes with the PR for the code review. In someone else's repository, the first three
+   answers go to the maintainer before any code. Both, and the red flags, are in
    [`DESIGN.md`](skills/review-to-the-bar/DESIGN.md).
 
 2. **Build.** The author builds the feature. A change that grows past the size limit is split
-   into tickets first. On a board, the card stays in *In progress*.
+   into tickets first, and a feature is split only after its whole design is agreed. Each ticket
+   delivers a complete piece that can be tested on its own. On a board, the card stays in
+   *In progress*.
 
 3. **Self-review and proof.** The author runs `review-to-the-bar` on their own pull request and
    fixes what it finds. Then they prove each claim the change makes, by building and running it:
@@ -204,7 +211,7 @@ To change what it holds a change to, change those files, not the skill.
 | `skills/review-to-the-bar/LENSES.md` | The briefs for the reviewers and the validator. |
 | `skills/review-to-the-bar/WRITING.md` | Labels, order, length, and where each comment goes. |
 | `skills/review-to-the-bar/SCORECARD.md` | The six rubrics and how the overall score is set. |
-| `skills/review-to-the-bar/DESIGN.md` | The usage agreed before code, the author's design packet, and the red flags. |
+| `skills/review-to-the-bar/DESIGN.md` | The usage agreed before code, the author's design packet, the design questions, how to split a feature, and the red flags. |
 | `skills/review-to-the-bar/PROOF.md` | What an author proves, by running their change, before asking for review. |
 | `.claude-plugin/` | The plugin and marketplace manifests. |
 
