@@ -22,6 +22,15 @@ would find. Show the code the docs and the sample app give. A step the docs
 leave out stays out of the packet, and you add no comments saying where code
 goes: finding that out is what the read measures.
 
+- **Build the packet yourself.** A packet the author chose for their
+  self-review is a starting point, not the packet: it tends to leave out the
+  code. Show the step 3 code every time.
+- **Copy every line from a pinned commit, and name its file.** Never rename or
+  write a stand-in for something the code calls. If a snippet needs a value the
+  docs never show, show it as missing; don't invent one.
+- **When the sample app is in another open PR,** show its code at that PR's
+  pinned commit, and say which PR it is from.
+
 Ask three questions, in these words:
 
 1. **What is this for?** Say the use case in one sentence.
